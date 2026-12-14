@@ -1,6 +1,13 @@
 # Skribi
 
-Rust · macOS, Windows and Linux · MIT licensed
+[![Latest release](https://img.shields.io/github/v/release/michael-berardi/skribi?style=flat-square&label=release)](https://github.com/michael-berardi/skribi/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![Rust](https://img.shields.io/badge/built_with-Rust-dea584?style=flat-square&logo=rust&logoColor=white)](Cargo.toml)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-555?style=flat-square)](#install)
+
+**Calm desktop reader and editor for long works, Markdown libraries, and Retex vaults.**
+
+[Install](#install) · [First use](#first-use) · [Imports and storage](#imports-and-storage) · [Privacy](#privacy)
 
 Skribi is a desktop reader and editor for Markdown libraries and Retex vaults.
 Read long works in a continuous, chapter-aware view while keeping notes as plain
@@ -46,6 +53,8 @@ until you turn them on in **Settings → Updates**. See [docs/updates.md](docs/u
 For an example, download `Meditations.skribi` from the release and choose
 **Import → Skribi library**. The same reading library is in
 `examples/meditations/content`.
+
+If Skribi earns a spot in your daily reading or writing setup, starring the repo helps other local-first readers find it. Rough edges → [open an issue](https://github.com/michael-berardi/skribi/issues).
 
 ## Imports and storage
 
@@ -111,4 +120,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under [MIT](LICENSE).
 
 ---
 
-Part of [Pareto Cybernetics](https://paretocybernetics.com/): free, private, open-source tools for working with AI agents.
+**Works well with** [Retex](https://github.com/michael-berardi/retex) (Markdown vault CLI & MCP) · [Concept](https://github.com/michael-berardi/concept) (Markdown team workspace) · [Champollion](https://github.com/michael-berardi/champollion) (source-first translation) · [All projects →](https://github.com/michael-berardi)
+
+Part of [Pareto Cybernetics](https://paretocybernetics.com/projects/skribi/): free, private, open-source software.
