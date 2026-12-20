@@ -1,124 +1,150 @@
 # Skribi
 
-> **Built with [Clack v0.3.0](https://github.com/michael-berardi/clack) + [Bezel v0.3.0](https://github.com/michael-berardi/bezel)** — native capability-scoped macOS app with zero Electron/Tauri bloat.
-
 [![Latest release](https://img.shields.io/github/v/release/michael-berardi/skribi?style=flat-square&label=release)](https://github.com/michael-berardi/skribi/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
-[![Rust](https://img.shields.io/badge/built_with-Rust-dea584?style=flat-square&logo=rust&logoColor=white)](Cargo.toml)
-[![Platform](https://img.shields.io/badge/platform-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-555?style=flat-square)](#install)
+[![Built with Clack](https://img.shields.io/badge/built%20with-Clack%200.4.0-111111?style=flat-square)](https://github.com/michael-berardi/clack)
+[![Built with Bezel](https://img.shields.io/badge/built%20with-Bezel%200.4.0-111111?style=flat-square)](https://github.com/michael-berardi/bezel)
+[![Platform](https://img.shields.io/badge/platform-macOS%2013%2B-555?style=flat-square)](#install)
 
-**Calm desktop reader and editor for long works, Markdown libraries, and Retex vaults.**
+**Calm desktop reader and editor for long works and Markdown notes.**
 
-[Install](#install) · [First use](#first-use) · [Imports and storage](#imports-and-storage) · [Privacy](#privacy)
+[Install](#install) · [First use](#first-use) · [Reading and editing](#reading-and-editing) · [Privacy](#privacy) · [Build from source](#build-from-source) · [Why Clack and Bezel](#why-clack-and-bezel)
 
-Skribi is a desktop reader and editor for Markdown libraries and Retex vaults.
-Read long works in a continuous, chapter-aware view while keeping notes as plain
-files. Open an existing Markdown or Obsidian folder, or import a Notion export.
-
-<p align="center">
-  <img src="tests/snapshots/reader_dark.png" alt="Skribi's continuous reader showing Book I of Marcus Aurelius's Meditations on a true-black background" width="820" />
-</p>
+Skribi is a small desktop reader and editor for a folder of Markdown files.
+Read long works in a continuous view with a contents list, and keep your notes
+as plain files that any other editor can open.
 
 Skribi is free and open-source software by [Pareto Cybernetics](https://paretocybernetics.com/projects/skribi/).
 
 ## Install
 
-[Download Skribi](https://github.com/michael-berardi/skribi/releases/latest)
-and [SHA256SUMS](https://github.com/michael-berardi/skribi/releases/latest/download/SHA256SUMS) for macOS, Windows, or Linux; no source build is needed.
-Verify the download against the checksum before opening it.
+**macOS 13 or later, Apple silicon:** download `Skribi-<version>-macos-arm64.dmg`
+from the [latest release](https://github.com/michael-berardi/skribi/releases/latest),
+open it, and copy Skribi to Applications.
 
-| System | Download |
-| --- | --- |
-| macOS 13+ (Apple Silicon and Intel) | [Skribi-0.2.0-macos-universal.dmg](https://github.com/michael-berardi/skribi/releases/download/v0.2.0/Skribi-0.2.0-macos-universal.dmg) |
-| Windows x86_64 | [Skribi-0.2.0-windows-x86_64.zip](https://github.com/michael-berardi/skribi/releases/download/v0.2.0/Skribi-0.2.0-windows-x86_64.zip) |
-| Linux x86_64 (glibc 2.30+) | [Skribi-0.2.0-linux-x86_64.tar.gz](https://github.com/michael-berardi/skribi/releases/download/v0.2.0/Skribi-0.2.0-linux-x86_64.tar.gz) |
-
-On macOS, open the disk image and copy Skribi to Applications. On Windows,
-extract the archive and run `skribi.exe`. On Linux, extract the archive and run
-`./skribi` in a graphical desktop session. The macOS packaging
-script signs and notarizes the app and disk image.
-
-## Updates
-
-Skribi shows a banner when a newer release is out: **Install Update** verifies the
-download and reopens Skribi after saving your note. Automatic installs are off
-until you turn them on in **Settings → Updates**. See [docs/updates.md](docs/updates.md).
+The release also carries `SHA256SUMS`; check the download with
+`shasum -a 256 -c SHA256SUMS`. The app is Developer ID signed but not
+notarized, so macOS asks you to approve the first launch under
+**System Settings › Privacy & Security**.
 
 ## First use
 
-1. Select **Open library folder** and choose a folder containing Markdown files.
-2. Select a document, then use **Read / Edit**. The reader offers chapter navigation,
-   edition selection, adjustable text size, and six typefaces.
-3. Use **Retex → Open Retex vault** for a separate notes workspace.
-4. Use **Export library** to save a portable `.skribi` package.
+Skribi opens the folder named `vault` inside the directory it is started from,
+and that is the only folder it can read or write. Start it from a terminal in
+the directory that holds your vault:
 
-For an example, download `Meditations.skribi` from the release and choose
-**Import → Skribi library**. The same reading library is in
-`examples/meditations/content`.
+```sh
+mkdir -p ~/Documents/Skribi/vault        # put your Markdown files here
+cd ~/Documents/Skribi
+/Applications/Skribi.app/Contents/MacOS/Skribi
+```
+
+Opened from Finder or the Dock there is no `vault` folder to find, so Skribi
+shows its built-in sample, Marcus Aurelius's *Meditations*.
+
+1. Pick a file in the sidebar, or press ⌘K to search the vault.
+2. Use **Read / Edit** to switch between the reader and the Markdown source.
+3. Press ⌘S to save, or ⌘N for a new note.
+
+For a longer text to try, copy `examples/meditations/content/meditations.md`
+from this repository into your vault.
 
 If Skribi earns a spot in your daily reading or writing setup, starring the repo helps other local-first readers find it. Rough edges → [open an issue](https://github.com/michael-berardi/skribi/issues).
 
-## Imports and storage
+## Reading and editing
 
-- Open Obsidian vaults in place, or use **Import → Obsidian or Markdown folder**
-  to copy their Markdown and attachments. Dot-prefixed files and folders,
-  including `.obsidian` settings, are omitted from folder imports.
-  Wikilink text is preserved; this is not a promise of Obsidian plugin support.
-- **Import → Notion ZIP** accepts Markdown & CSV exports. It removes export IDs
-  from names, rewrites matching names in text, preserves assets, and creates
-  Markdown tables alongside CSV files.
-- Imports require a new or empty destination. ZIP imports reject symlink entries
-  and unsafe paths, with limits of 100,000 entries, 64 MiB per entry, and 1 GiB
-  expanded size. An interrupted import can leave a partially populated destination.
-- A `.skribi` package is a ZIP containing `library.json` (format version 1) and
-  `content/` with Markdown and assets. Extract `content/` to recover plain files.
-  Exports omit dot-prefixed paths and `target` directories.
-- Edits preserve unknown front-matter fields and use atomic writes, stale-write
-  checks, and Retex-compatible `.retex/history.jsonl` entries.
+- **Reader.** One continuous page per file, with a contents list built from
+  its headings. Choose from six typefaces and a text size, on warm paper or
+  true black.
+- **Vault.** The sidebar lists the Markdown files in `vault/`, filters them as
+  you type, and can open a subfolder by name.
+- **Editor.** Plain Markdown source. The reading view follows what you type.
+- **Saving.** Skribi writes the file, reads it back and shows its SHA-256,
+  which you can copy. If the file changed on disk after you opened it, the
+  save is refused and your draft stays open so nothing is overwritten.
+- **Plain files.** A note is saved exactly as typed, front matter included.
+  Markdown is rendered as text: raw HTML inside a note is shown, never run.
 
-Skribi reads Markdown; it does not render EPUB or PDF. Its light and dark palettes
-follow the system theme. The Mouseia catalog offers works and their available
-translations, with locally hidden recommendations.
+Skribi reads Markdown; it does not render EPUB or PDF.
+
+Skribi 0.3 is a ground-up rebuild. The 0.2 line's Obsidian and Notion imports,
+`.skribi` library packages, Mouseia catalog, Retex history, in-app updater and
+Windows and Linux builds are not part of it;
+[v0.2.0](https://github.com/michael-berardi/skribi/releases/tag/v0.2.0) remains
+available.
 
 ## Privacy
 
-No telemetry, analytics, account, document upload, or cloud sync. Skribi makes
-one anonymous update check a day to GitHub (off in **Settings → Updates** or with
-`SKRIBI_NO_UPDATE_CHECK=1`) and contacts [mouseia.org](https://mouseia.org/) only
-when you choose **Browse Mouseia catalog** or **Add**. It stores workspace paths
-and settings in app data and edit history in `.retex/`, owner-only on Unix.
-What is stored and how to delete it: [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md).
+No telemetry, analytics, account, upload or sync, and no network requests at
+all. Skribi's file access is limited to the `vault` folder it was started
+beside. It uses the clipboard only when you copy a checksum. New versions come
+from the [Releases](https://github.com/michael-berardi/skribi/releases) page;
+the app does not check for them. Details: [PRIVACY.md](PRIVACY.md) ·
+[SECURITY.md](SECURITY.md).
 
 ## Build from source
 
-Requires Rust 1.95+ and the native window-system packages needed by `eframe`.
+Needs [Clack 0.4.0](https://github.com/michael-berardi/clack),
+[Bezel 0.4.0](https://github.com/michael-berardi/bezel) and the Xcode Command
+Line Tools. Installing Bezel with `make install` puts its SDK in place;
+otherwise set `BEZEL_HOME` to a Bezel checkout.
 
 ```sh
 git clone https://github.com/michael-berardi/skribi.git
 cd skribi
-cargo build --release -j4
+bezel build --release -o Skribi bezel
+mkdir -p vault && cp examples/meditations/content/meditations.md vault/
+./Skribi
 ```
 
-Run `target/release/skribi` (`target/release/skribi.exe` on Windows). An optional
-first argument selects the library folder. Without it, `SKRIBI_LIBRARY` takes
-precedence over the saved library path. `SKRIBI_RETEX` selects a separate vault.
+The whole app is `bezel/bezel.toml` (window and capabilities) and
+`bezel/web/index.html` (the interface).
 
 ## Development
 
 ```sh
-cargo fmt --check
-cargo test -j4
-cargo clippy -j4 --all-targets -- -D warnings
-cargo build --release -j4
+bash bezel/tests/bezel_smoke.sh
 ```
 
-The headless GPU test `headless_visual_matrix` checks reader, editor, library,
-Retex, and welcome states at 1280 × 800 using the bundled reading corpus.
-Run it alone with `cargo test -j4 headless_visual_matrix -- --nocapture`.
-After intentional visual changes, prefix that command with
-`UPDATE_SNAPSHOTS=true` and inspect every generated image before accepting it.
+The smoke test builds the app, renders the built-in sample headlessly, takes a
+screenshot, then edits and saves a note in a disposable vault and checks the
+file, its SHA-256 and the stale-write refusal.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under [MIT](LICENSE).
+To inspect the app against your real vault without any risk to it, use Bezel's
+built-in mirror. It runs a hidden copy that can list and read files but is
+denied every side effect, including writes and the clipboard:
+
+```sh
+bezel mirror bezel --json --screenshot /tmp/skribi.png
+./Skribi --mirror --json --eval 'return document.title'
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Why Clack and Bezel
+
+A reader should open instantly and stay out of the way.
+[Bezel](https://github.com/michael-berardi/bezel) builds desktop apps on the
+system WebView with [Clack](https://github.com/michael-berardi/clack), a small
+systems language that compiles straight to a native binary. Measured with
+Clack 0.4.0 and Bezel 0.4.0 on an Apple silicon Mac (single runs, so treat
+them as indicative):
+
+- **One small executable.** The release build is 316 KiB with the interface
+  embedded, and the download is a 326 KiB disk image. There is no bundled
+  browser engine.
+- **Fast builds.** `bezel build --release` takes about 1.1 s, and the build
+  leaves no `target/` directory in the checkout.
+- **Capabilities are declared, not assumed.** `bezel.toml` lists what the
+  page may ask for (files under `vault/`, the clipboard, dialogs, SHA-256)
+  and everything else is refused.
+- **A safe twin for testing.** `bezel mirror` and `--mirror` let you, or an
+  agent, render and screenshot the real app while it cannot write a file.
+
+## License
+
+[MIT](LICENSE). The font files in `assets/fonts/` keep their own SIL Open Font
+License, stored beside each font.
 
 ---
 
