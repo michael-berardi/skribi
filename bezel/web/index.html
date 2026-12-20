@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skribi</title>
+<style>
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+:root {
+  color-scheme:light; font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --paper:#f6f4ef; --raised:#fdfbf7; --rail:#efece6de; --ink:#1f1d1a; --muted:#605b53;
+  --line:#dad5cc; --ochre:#925916; --active:#ebdfcb; --green:#4e6e53; --red:#9d473f;
+  --face:Literata,Georgia,serif; --size:20px;
+}
+:root.dark {
+  color-scheme:dark; --paper:#000; --raised:#0f0f0f; --rail:#0b0b0bf2; --ink:#efede8;
+  --muted:#aca8a0; --line:#2b2926; --ochre:#d69644; --active:#2b2013; --green:#82b48b; --red:#e0796d;
+}
+body { color:var(--ink); margin:0; display:flex; height:100vh; overflow:hidden }
+::selection { background:#ca924754 }
+button,input,select,textarea { color:inherit; font:inherit; border:0; background:transparent; min-width:0 }
+button,select { cursor:pointer; border-radius:7px }
+button { display:inline-flex; align-items:center; justify-content:center; flex:none; gap:8px; padding:6px 10px; white-space:nowrap }
+button:hover:not(:disabled) { background:var(--line); color:var(--ink) }
+button:disabled { opacity:.45; cursor:default }
+button.primary { font-weight:600; background:#dfaa61; color:#25170b; padding-inline:17px }
+button.primary:hover:not(:disabled) { background:#ebbb76; color:#25170b }
+:focus-visible { outline:2px solid var(--ochre); outline-offset:1px }
+svg { width:17px; height:17px; flex:none; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round }
+.icon { padding:7px; color:var(--muted) }
+.ellipsis { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.row,header,footer { display:flex; align-items:center; gap:8px; min-width:0 }
+.grow { flex:1 }
+aside { display:flex; flex-direction:column; width:258px; flex:none; padding:0 15px; background:var(--rail); border-right:1px solid var(--line) }
+.brand { height:70px; flex:none; padding:0 7px; font:600 24px Georgia,serif; letter-spacing:-.8px }
+.brand svg { width:31px; height:31px; margin-right:2px; stroke-width:1.5 }
+.search,input.field,select { border-radius:8px; border:1px solid var(--line); background:var(--raised); padding:8px 10px }
+.search { color:var(--muted); margin:2px 1px 22px }
+.search:focus-within { border-color:var(--ochre) }
+#filter { width:100%; padding:0; outline:none; color:var(--ink) }
+kbd { font:12px system-ui; white-space:nowrap }
+.label { color:var(--muted); font-weight:600; font-size:11px; letter-spacing:.13em; text-transform:uppercase; margin:0 6px }
+#folder { justify-content:flex-start; max-width:155px; color:inherit; font:inherit; text-transform:inherit; letter-spacing:inherit; padding-left:3px }
+.label .icon { padding:5px }
+nav { overflow:auto; min-height:0; padding:4px 1px }
+#files { max-height:31vh; flex-shrink:0 }
+nav button { text-align:left; width:100%; justify-content:flex-start; padding:8px 11px; gap:10px; margin:1px 0 }
+nav button svg { color:var(--muted) }
+#files button[aria-current=true] { background:var(--active); color:var(--ochre); font-weight:550 }
+#files button[aria-current=true] svg { color:inherit }
+.hint { font-size:12px; color:var(--muted); margin:6px 10px; overflow-wrap:anywhere }
+#tocLabel { border-top:1px solid var(--line); margin-top:20px; padding:24px 4px 9px }
+#toc { flex:1; padding-bottom:18px }
+#toc button { color:var(--muted); font-size:13px; padding-block:7px; padding-left:calc(10px + var(--depth) * 12px) }
+#toc button::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--line); flex:none }
+#toc button[aria-current=true] { color:var(--ochre); font-weight:600 }
+#toc button[aria-current=true]::before { background:currentColor }
+#new { margin:12px 1px 17px; border:1px solid var(--line); background:var(--raised); padding:9px 12px }
+#new kbd { color:var(--muted); margin-left:auto }
+main { flex:1; min-width:0; display:flex; flex-direction:column; background:var(--paper) }
+header,footer { padding:0 20px; font-size:13px; color:var(--muted); flex:none }
+header { height:64px; border-bottom:1px solid var(--line); display:grid; grid-template-columns:1fr auto 1fr }
+#filename { color:var(--ink); font-weight:500 }
+.segment { padding:3px; border-radius:9px; background:var(--raised); border:1px solid var(--line); gap:2px }
+.segment button { width:76px; padding:4px 8px; font-weight:500 }
+.segment button[aria-pressed=true] { background:var(--active); color:var(--ochre) }
+.tools { justify-content:flex-end }
+#type { font:18px Georgia,serif }
+#workspace { display:flex; min-height:0; flex:1 }
+#editor { flex:1; resize:none; border-right:1px solid var(--line); outline:0; background:var(--raised); padding:32px; font:14px/1.8 ui-monospace,Menlo,monospace }
+#reader { flex:1; min-width:0; overflow:auto; scroll-padding-top:36px; padding:0 clamp(28px,5vw,82px) }
+article { max-width:35em; margin:0 auto; padding:56px 0 36vh; font:var(--size)/1.78 var(--face); overflow-wrap:anywhere }
+#editor:not([hidden]) + #reader { padding:0 32px }
+#editor:not([hidden]) + #reader article { padding-top:32px; font-size:min(var(--size),18px) }
+article :is(h1,h2,h3,h4,h5,h6) { letter-spacing:-.025em; line-height:1.23; margin:1.65em 0 .7em; font-weight:500 }
+article h1 { font-size:2.45em; margin-bottom:.45em; letter-spacing:-.045em }
+article h2 { font-size:1.65em }
+article h3 { font-size:1.32em }
+article > :first-child,article .author + h1 { margin-top:0 }
+article .author { display:flex; align-items:center; gap:13px; font:600 12px system-ui; color:var(--ochre); letter-spacing:.18em; text-transform:uppercase; margin-bottom:14px }
+.author::before { content:''; width:32px; height:1px; background:currentColor }
+article p { margin:.9em 0 }
+article h1 + p em:only-child { color:var(--muted); font-size:.92em }
+article hr { border:0; border-top:1px solid var(--line); margin:1.7em 0 }
+article hr + h2 { margin-top:1em }
+blockquote { border-left:2px solid var(--ochre); margin:1.25em 0; padding-left:1em; color:var(--muted); font-style:italic }
+code { font: .8em/1.6 ui-monospace,monospace; background:var(--active); border-radius:4px; padding:2px 4px }
+pre { background:var(--raised); border:1px solid var(--line); border-radius:8px; padding:1em; overflow:auto; font: .78em/1.6 ui-monospace,monospace }
+article li::marker,article strong { color:var(--ochre) }
+footer { height:43px; border-top:1px solid var(--line); font-size:12px; gap:16px; position:relative }
+#progress { position:absolute; top:-1px; left:0; height:2px; background:var(--ochre) }
+#status { color:var(--green); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#status.dirty { color:var(--ochre) }
+#hash { font:11px ui-monospace,Menlo,monospace; padding:6px 4px }
+#hash svg { width:14px }
+#notice { padding:8px 20px; font-size:13px; background:var(--raised); color:var(--red); overflow-wrap:anywhere }
+dialog { width:min(380px,90vw); border:1px solid var(--line); border-radius:14px; color:var(--ink); background:var(--raised); padding:24px; box-shadow:0 16px 60px #0003 }
+dialog::backdrop { background:#0006 }
+dialog h2 { font:24px Georgia,serif; margin:0 0 12px }
+dialog p { color:var(--muted) }
+dialog input,select { display:block; width:100%; margin-bottom:16px }
+dialog .row { justify-content:flex-end; margin-top:22px }
+@media(max-width:970px) {
+  aside { width:220px; padding-inline:10px }
+  #filename,#hashTitle,.segment svg { display:none }
+  .segment button { width:56px }
+  header,footer { padding:0 12px; gap:5px }
+  #workspace { flex-direction:column }
+  #editor { border:0; border-bottom:1px solid var(--line); padding:20px }
+}
+@media(max-width:720px) {
+  aside { position:fixed; inset:0 auto 0 0; z-index:1; box-shadow:0 0 0 100vw #0005; background:var(--raised) }
+  #hash,#words { display:none }
+  #closeRail { display:flex !important }
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2zM14 2v6h5M9 12h6m-6 4h6"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+</svg>
+<aside id="rail">
+  <div class="brand row">
+    <svg viewBox="0 0 24 24"><path d="M3 6l8 4v10l-8 1zM21 6l-8 4v10l8 1z"/><path d="M4 20 23 2" stroke="var(--ochre)" stroke-width="2"/></svg>
+    <span class="grow">Skribi</span><button hidden id="closeRail" class="icon" aria-label="Close sidebar">×</button>
+  </div>
+  <label class="search row"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" id="filter" placeholder="Search vault" aria-label="Filter vault files"><kbd>⌘K</kbd>
+  </label>
+  <div class="label row">
+    <button id="folder" title="Browse a folder within vault/" aria-label="Change vault folder"><span class="ellipsis" id="folderName">Vault</span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+    <span class="grow"></span>
+    <button class="icon" id="refresh" title="Refresh file list" aria-label="Refresh file list"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.4 6M20 5v6h-6"/></svg></button>
+  </div>
+  <nav id="files" aria-label="Vault files"></nav>
+  <p class="hint" hidden id="empty">No Markdown files here. Reading a built-in sample.</p>
+  <p class="hint" hidden id="missing">Create <b>vault/</b> in the launch directory to open and save Markdown files.</p>
+  <div class="label row" id="tocLabel">Contents</div>
+  <nav id="toc" aria-labelledby="tocLabel"></nav>
+  <button id="new"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>New note <kbd>⌘N</kbd></button>
+</aside>
+<main>
+  <header>
+    <div class="row"><button id="sidebar" class="icon" aria-label="Toggle sidebar" title="Toggle sidebar"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16"/></svg></button><span id="filename" class="ellipsis"></span></div>
+    <div class="row segment"><button id="read"><svg><use href="#book"/></svg>Read</button><button id="edit"><svg><use href="#pen"/></svg>Edit</button></div>
+    <div class="row tools">
+      <button id="type" class="icon" title="Reader typography" aria-label="Reader typography">Aa</button>
+      <button id="theme" class="icon" aria-label="Toggle theme"><svg viewBox="0 0 24 24" id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><svg viewBox="0 0 24 24" id="moon"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button>
+      <button id="save" class="primary" title="Save note (⌘S)">Save</button>
+    </div>
+  </header>
+  <div id="notice" hidden class="row" role="alert"><span id="error" class="grow"></span><button id="dismiss" aria-label="Dismiss error">×</button></div>
+  <div id="workspace">
+    <textarea id="editor" hidden spellcheck="true" aria-label="Markdown source" placeholder="Start writing…"></textarea>
+    <div id="reader" tabindex="0" aria-label="Continuous reader"><article id="preview"></article></div>
+  </div>
+  <footer>
+    <div id="progress"></div><span id="percent"></span><span id="chapter" class="ellipsis grow"></span>
+    <span id="words"></span><span id="status" role="status"></span>
+    <button id="hash" disabled><span id="hashTitle">SHA-256</span><span id="digest">…</span><svg><use href="#copy"/></svg></button>
+  </footer>
+</main>
+<dialog id="promptBox" aria-labelledby="promptTitle">
+  <form method="dialog"><h2 id="promptTitle"></h2><p id="help"></p><input class="field" id="answer" aria-labelledby="promptTitle" maxlength="200">
+    <div class="row"><button value="cancel" type="button" id="cancel">Cancel</button><button value="ok" id="accept" class="primary"></button></div>
+  </form>
+</dialog>
+<dialog id="appearance" aria-label="Reader typography">
+  <form method="dialog"><h2>Reader typography</h2>
+    <label>Typeface<select id="face"><option value="Literata, Georgia, serif">Literata / Georgia</option><option value="'Gentium Plus', Palatino, serif">Gentium Plus / Palatino</option><option value="'Noto Serif', 'Times New Roman', serif">Noto Serif / Times</option><option value="system-ui">System</option><option value="'IBM Plex Sans', Helvetica, sans-serif">Plex Sans / Helvetica</option><option value="'IBM Plex Mono', ui-monospace, monospace">Plex Mono / Monospace</option></select></label>
+    <label>Text size · <output id="sizeValue">20</output> px<input type="range" id="size" min="15" max="30" value="20"></label>
+    <div class="row"><button class="primary">Done</button></div>
+  </form>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const invoke = (command, payload) => window.bezel.invoke(command, payload);
+const editor = $('editor'), reader = $('reader'), article = $('preview');
+const sample = `---
+title: Meditations
+author: Marcus Aurelius
+type: book
+---
+# Meditations
+*Translated by George Long · Selected passages*
+
+---
+
+## Book I
+
+**1.** From my grandfather Verus I learned good morals and the government of my temper.
+
+**2.** From the reputation and remembrance of my father, modesty and a manly character.
+
+**3.** From my mother, piety and beneficence, and abstinence, not only from evil deeds, but even from evil thoughts; and further, simplicity in my way of living, far removed from the habits of the rich.
+
+**4.** From my great-grandfather, not to have frequented public schools, and to have had good teachers at home, and to know that on such things a man should spend liberally.
+
+## Book II
+
+**1.** Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil.
+
+**4.** Remember how long thou hast been putting off these things, and how often thou hast received an opportunity from the gods, and yet dost not use it.
+
+## Book III
+
+**5.** Labour not unwillingly, nor without regard to the common interest, nor without due consideration, nor with distraction. Let not studied ornament set off thy thoughts, and be not either a man of many words, or busy about too many things.
+
+## Book IV
+
+**3.** Men seek retreats for themselves, houses in the country, sea-shores, and mountains; and thou too art wont to desire such things very much. But this is altogether a mark of the most common sort of men, for it is in thy power whenever thou shalt choose to retire into thyself.
+
+**17.** Do not act as if thou wert going to live ten thousand years. Death hangs over thee. While thou livest, while it is in thy power, be good.
+
+## Book V
+
+**1.** In the morning when thou risest unwillingly, let this thought be present—I am rising to the work of a human being. Why then am I dissatisfied if I am going to do the things for which I exist and for which I was brought into the world?
+`;
+let folder = 'vault', files = [], active = '', original = '', busy = false;
+let headings = [], selected = -1, digest = '', hashTimer;
+const isSample = () => !active && original === sample;
+const source = () => original.includes('\r\n') ? editor.value.replaceAll('\n','\r\n') : editor.value;
+const dirty = () => source() !== original;
+const narrow = matchMedia('(max-width:720px)');
+
+function node(tag, text, className) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+// No document-provided HTML, attributes, resources or live URLs.
+function inline(parent, text) {
+  const tokens = /`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|~~([^~]+)~~|\[([^\]]+)\]\([^)]+\)/g;
+  let end = 0;
+  for (const m of text.matchAll(tokens)) {
+    const i = m.findIndex((part, index) => index && part !== undefined);
+    parent.append(text.slice(end, m.index), node(['','code','strong','em','del','u'][i], m[i]));
+    end = m.index + m[0].length;
+  }
+  parent.append(text.slice(end));
+}
+
+function render() {
+  const lines = editor.value.split('\n');
+  const meta = new Map();
+  const frontEnd = lines[0] === '---' ? lines.indexOf('---', 1) : -1;
+  if (frontEnd > 0) {
+    for (const line of lines.splice(0, frontEnd + 1)) {
+      const entry = /^(title|author|tags|status):\s*(.+)$/i.exec(line);
+      if (entry) meta.set(entry[1].toLowerCase(), entry[2].trim().replace(/^["']|["']$/g,''));
+    }
+  }
+  const page = document.createDocumentFragment();
+  const byline = ['author','status','tags'].map(key => meta.get(key)).filter(Boolean).join('  ·  ');
+  if (byline) page.append(node('div', byline, 'author'));
+  if (meta.has('title') && !lines.some(l => /^#\s/.test(l))) lines.unshift('# ' + meta.get('title'));
+  headings = [];
+  selected = -1;
+  let block, fence;
+  for (const line of lines) {
+    if (line.startsWith('```')) {
+      if (!fence) { fence = node('pre'); page.append(fence); }
+      else fence = null;
+      block = null;
+      continue;
+    }
+    if (fence) { fence.append(line + '\n'); continue; }
+    const h = /^(#{1,6})\s+(.+)$/.exec(line);
+    const item = /^\s*([-+*]|\d+\.)\s+(.+)$/.exec(line);
+    if (!line.trim()) block = null;
+    else if (h) {
+      const heading = node('h' + h[1].length);
+      inline(heading, h[2]);
+      headings.push(heading);
+      page.append(heading);
+      block = null;
+    } else if (/^(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) {
+      page.append(node('hr'));
+      block = null;
+    } else if (item) {
+      const tag = item[1].endsWith('.') ? 'ol' : 'ul';
+      if (block?.localName !== tag) {
+        block = node(tag);
+        if (tag === 'ol') block.start = parseInt(item[1], 10);
+        page.append(block);
+      }
+      const li = node('li');
+      inline(li, item[2]);
+      block.append(li);
+    } else {
+      const tag = line.startsWith('>') ? 'blockquote' : 'p';
+      if (block?.localName !== tag) { block = node(tag); page.append(block); }
+      else block.append(' ');
+      inline(block, line.replace(/^> ?/, ''));
+    }
+  }
+  if (!page.childNodes.length) page.append(node('p', 'Start writing in Edit mode.', 'hint'));
+  article.replaceChildren(page);
+  $('words').textContent = `${(lines.join(' ').match(/\S+/g) || []).length.toLocaleString()} words`;
+  const toc = $('toc');
+  toc.replaceChildren();
+  if (!headings.length) toc.append(node('p','No headings yet.', 'hint'));
+  for (const heading of headings) {
+    const link = node('button');
+    link.append(node('span', heading.textContent, 'ellipsis'));
+    link.title = heading.textContent;
+    link.style.setProperty('--depth', Math.max(0, Number(heading.localName[1]) - 1));
+    link.onclick = () => {
+      if (narrow.matches) $('rail').hidden = true;
+      heading.scrollIntoView({block:'start'});
+    };
+    toc.append(link);
+  }
+  progress();
+}
+
+function progress() {
+  const range = reader.scrollHeight - reader.clientHeight;
+  const percent = range ? Math.max(0, Math.min(100, Math.round(reader.scrollTop / range * 100))) : 100;
+  $('progress').style.width = $('percent').textContent = `${percent}%`;
+  const top = reader.getBoundingClientRect().top + 80;
+  let lo = 0, hi = headings.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (headings[mid].getBoundingClientRect().top <= top) lo = mid + 1;
+    else hi = mid;
+  }
+  const atEnd = range > 0 && reader.scrollTop >= range - 1;
+  const index = atEnd || !headings.length ? headings.length - 1 : Math.max(0, lo - 1);
+  $('chapter').textContent = headings[index]?.textContent || '';
+  if (selected === index) return;
+  const links = $('toc').children;
+  links[selected]?.removeAttribute('aria-current');
+  selected = index;
+  links[index]?.setAttribute('aria-current', 'true');
+  links[index]?.scrollIntoView({block:'nearest'});
+}
+reader.onscroll = progress;
+new ResizeObserver(progress).observe(article);
+
+function notice(error) {
+  $('error').textContent = error.message || String(error);
+  $('notice').hidden = false;
+}
+$('dismiss').onclick = () => $('notice').hidden = true;
+function update() {
+  const changed = dirty();
+  $('save').disabled = busy || (!changed && !!active);
+  $('save').hidden = !changed && editor.hidden;
+  $('status').classList.toggle('dirty', changed);
+  $('status').textContent = changed ? 'Unsaved' : active ? 'Saved locally' : isSample() ? 'Sample' : 'New note';
+}
+async function fingerprint() {
+  const text = source();
+  try {
+    const hash = await invoke('crypto.sha256', {text});
+    if (text !== source()) return;
+    digest = hash;
+    $('digest').textContent = digest.slice(0,10);
+    $('hash').title = `Copy SHA-256 · ${digest}`;
+    $('hash').disabled = false;
+  } catch (error) { notice(error); }
+}
+editor.oninput = () => {
+  update();
+  render();
+  $('hash').disabled = true;
+  $('digest').textContent = '…';
+  clearTimeout(hashTimer);
+  hashTimer = setTimeout(fingerprint, 250);
+};
+$('hash').onclick = async () => {
+  try {
+    await window.bezel.clipboard.write(digest);
+    $('digest').textContent = 'Copied';
+    setTimeout(() => $('digest').textContent = digest.slice(0,10), 1300);
+  } catch (error) { notice(error); }
+};
+
+function mode(editing) {
+  editor.hidden = !editing;
+  $('read').setAttribute('aria-pressed', !editing);
+  $('edit').setAttribute('aria-pressed', editing);
+  if (editing) editor.focus();
+  update();
+}
+$('edit').onclick = () => mode(true);
+$('read').onclick = () => mode(false);
+function theme(dark) {
+  document.documentElement.classList.toggle('dark',dark);
+  $('sun').style.display = dark ? '' : 'none';
+  $('moon').style.display = dark ? 'none' : '';
+  $('theme').title = dark ? 'Use warm paper' : 'Use true black';
+}
+theme(matchMedia('(prefers-color-scheme: dark)').matches);
+$('theme').onclick = () => theme(!document.documentElement.classList.contains('dark'));
+$('type').onclick = () => $('appearance').showModal();
+$('face').onchange = () => document.documentElement.style.setProperty('--face', $('face').value);
+$('size').oninput = () => {
+  $('sizeValue').value = $('size').value;
+  document.documentElement.style.setProperty('--size', $('size').value + 'px');
+};
+$('rail').hidden = narrow.matches;
+$('closeRail').onclick = $('sidebar').onclick = () => $('rail').hidden = !$('rail').hidden;
+
+async function perform(action) {
+  if (busy) return;
+  busy = editor.readOnly = true;
+  $('notice').hidden = true;
+  update();
+  try { await action(); }
+  catch (error) { notice(error); }
+  finally { busy = editor.readOnly = false; update(); }
+}
+function ask(title, help, accept, value) {
+  const dialog = $('promptBox');
+  $('promptTitle').textContent = title;
+  $('help').textContent = help;
+  $('accept').textContent = accept;
+  $('answer').hidden = value === undefined;
+  $('answer').value = value || '';
+  $('cancel').onclick = () => dialog.close('cancel');
+  dialog.returnValue = 'cancel';
+  dialog.showModal();
+  if (value !== undefined) $('answer').select();
+  return new Promise(resolve => {
+    dialog.onclose = () => resolve(dialog.returnValue === 'ok' ? $('answer').value.trim() : null);
+  });
+}
+async function mayReplace() {
+  return !dirty() || await ask('Discard edits?', 'This note has unsaved changes.', 'Discard') !== null;
+}
+function sidebar() {
+  const list = $('files');
+  const query = $('filter').value.trim().toLowerCase();
+  list.replaceChildren();
+  const names = files.length ? files : [''];
+  for (const file of names) {
+    const label = file ? file.replace(/\.(md|markdown)$/i,'') : 'Meditations';
+    if (!(file || label).toLowerCase().includes(query)) continue;
+    const button = node('button');
+    const icon = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const use = document.createElementNS(icon.namespaceURI,'use');
+    use.setAttribute('href', file ? '#doc' : '#book');
+    icon.append(use);
+    button.append(icon, node('span', label, 'ellipsis'));
+    const path = file ? `${folder}/${file}` : '';
+    button.title = path || 'Built-in sample';
+    button.setAttribute('aria-current', file ? active === path : isSample());
+    button.onclick = () => perform(async () => {
+      if (await mayReplace()) await openNote(path);
+    });
+    list.append(button);
+  }
+  if (!list.childNodes.length) list.append(node('p','No matching notes.', 'hint'));
+  $('folderName').textContent = folder;
+}
+$('filter').oninput = sidebar;
+async function browse(path) {
+  const entries = await invoke('fs.list', {path});
+  files = entries.filter(name => !name.startsWith('.') && /\.(md|markdown)$/i.test(name))
+    .sort((a,b) => a.localeCompare(b, undefined, {numeric:true}));
+  folder = path;
+  $('missing').hidden = true;
+  $('empty').hidden = files.length > 0;
+  sidebar();
+}
+$('refresh').onclick = () => perform(() => browse(folder));
+// Bezel lists regular files only. Nested Retex folders can be opened by name.
+$('folder').onclick = () => perform(async () => {
+  const sub = await ask('Vault folder', 'Enter a folder inside vault/ (e.g. Notes). Leave empty for the vault root.', 'Open', folder.slice(6));
+  if (sub === null) return;
+  if (sub && sub.split('/').some(part => !part || /^[.]|[\\:]/.test(part))) throw Error('Enter a relative folder inside vault/.');
+  $('filter').value = '';
+  await browse(sub ? `vault/${sub}` : 'vault');
+});
+async function openNote(path, content) {
+  const text = content ?? (path ? await invoke('fs.read', {path}) : sample);
+  clearTimeout(hashTimer);
+  active = path;
+  original = text;
+  editor.value = text;
+  $('filename').textContent = path || (isSample() ? 'Meditations' : 'Untitled');
+  $('hash').disabled = true;
+  $('digest').textContent = '…';
+  if (narrow.matches) $('rail').hidden = true;
+  mode(!active && !isSample());
+  sidebar();
+  reader.scrollTop = 0;
+  render();
+  await fingerprint();
+}
+$('new').onclick = () => perform(async () => {
+  if (await mayReplace()) await openNote('', '---\nstatus: Inbox\ntype: note\n---\n\n# Untitled\n\n');
+});
+async function save() {
+  let path = active;
+  if (!path) {
+    if (!$('missing').hidden) {
+      try { await browse(folder); }
+      catch { throw Error('Create vault/ in the launch directory, then save again.'); }
+    }
+    const name = await ask('Save note', `Create a Markdown file in ${folder}/`, 'Save', isSample() ? 'Meditations' : 'Untitled');
+    if (name === null) return;
+    if (!name || name.startsWith('.') || /[\\/:]/.test(name)) throw Error('Choose a filename without slashes, colons or a leading dot.');
+    const file = /\.(md|markdown)$/i.test(name) ? name : name + '.md';
+    const entries = await invoke('fs.list', {path:folder});
+    if (entries.some(entry => entry.normalize().toLowerCase() === file.normalize().toLowerCase())) throw Error('That name is in use. Choose another filename.');
+    path = `${folder}/${file}`;
+  } else if (await invoke('fs.read', {path}) !== original) {
+    throw Error('This file changed on disk. Copy your edits before reopening the note.');
+  }
+  const content = source();
+  // This Bezel release has no rename primitive. Check the write before clearing the draft.
+  await invoke('fs.write', {path, content});
+  if (await invoke('fs.read', {path}) !== content) {
+    throw Error('Could not verify the saved file. Your draft is still open.');
+  }
+  original = content;
+  active = path;
+  $('filename').textContent = active;
+  $('filter').value = '';
+  await browse(folder);
+}
+$('save').onclick = () => perform(save);
+document.addEventListener('keydown', event => {
+  if (!(event.metaKey || event.ctrlKey) || document.querySelector('dialog[open]')) return;
+  const key = event.key.toLowerCase();
+  if (key === 'k') {
+    event.preventDefault(); $('rail').hidden = false; $('filter').focus(); $('filter').select();
+  } else if (['s','n','e'].includes(key)) {
+    event.preventDefault();
+    $({s:'save', n:'new', e:editor.hidden ? 'edit' : 'read'}[key]).click();
+  }
+});
+window.addEventListener('beforeunload', event => {
+  if (dirty()) { event.preventDefault(); event.returnValue = ''; }
+});
+window.ready = perform(async () => {
+  try { await browse(folder); }
+  catch { $('missing').hidden = false; }
+  if (files.length) {
+    try { await openNote(`${folder}/${files[0]}`); return; }
+    catch (error) { notice(error); }
+  }
+  await openNote('');
+});
+</script>
+</body>
+</html>
