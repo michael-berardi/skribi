@@ -2,8 +2,8 @@
 
 [![Latest release](https://img.shields.io/github/v/release/michael-berardi/skribi?style=flat-square&label=release)](https://github.com/michael-berardi/skribi/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
-[![Built with Clack](https://img.shields.io/badge/built%20with-Clack%200.4.0-111111?style=flat-square)](https://github.com/michael-berardi/clack)
-[![Built with Bezel](https://img.shields.io/badge/built%20with-Bezel%200.4.0-111111?style=flat-square)](https://github.com/michael-berardi/bezel)
+[![Built with Clack](https://img.shields.io/badge/built%20with-Clack%200.5.2-111111?style=flat-square)](https://github.com/michael-berardi/clack)
+[![Built with Bezel](https://img.shields.io/badge/built%20with-Bezel%200.4.5-111111?style=flat-square)](https://github.com/michael-berardi/bezel)
 [![Platform](https://img.shields.io/badge/platform-macOS%2013%2B-555?style=flat-square)](#install)
 
 **Calm desktop reader and editor for long works and Markdown notes.**
@@ -23,9 +23,8 @@ from the [latest release](https://github.com/michael-berardi/skribi/releases/lat
 open it, and copy Skribi to Applications.
 
 The release also carries `SHA256SUMS`; check the download with
-`shasum -a 256 -c SHA256SUMS`. The app is Developer ID signed but not
-notarized, so macOS asks you to approve the first launch under
-**System Settings › Privacy & Security**.
+`shasum -a 256 -c SHA256SUMS`. The app is Developer ID signed and
+notarized by Apple.
 
 ## First use
 
@@ -84,8 +83,8 @@ the app does not check for them. Details: [PRIVACY.md](PRIVACY.md) ·
 
 ## Build from source
 
-Needs [Clack 0.4.0](https://github.com/michael-berardi/clack),
-[Bezel 0.4.0](https://github.com/michael-berardi/bezel) and the Xcode Command
+Needs [Clack 0.5.2](https://github.com/michael-berardi/clack),
+[Bezel 0.4.5](https://github.com/michael-berardi/bezel) and the Xcode Command
 Line Tools. Installing Bezel with `make install` puts its SDK in place;
 otherwise set `BEZEL_HOME` to a Bezel checkout.
 

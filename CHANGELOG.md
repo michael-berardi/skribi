@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.4
+
+- The app and its disk image are notarized by Apple, so macOS opens them without a trip to System Settings.
+- Rebuilt on Clack 0.5.2. The program no longer contains the folder of the
+  machine it was built on.
+
 ## 0.2.0
 
 - Skribi tells you when a newer release is out: a banner with the release notes, **Install Update**, **Remind Me Later**, **Skip This Version**, and an opt-in checkbox for automatic installs.
