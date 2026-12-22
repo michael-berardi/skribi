@@ -126,13 +126,12 @@ A reader should open instantly and stay out of the way.
 [Bezel](https://github.com/michael-berardi/bezel) builds desktop apps on the
 system WebView with [Clack](https://github.com/michael-berardi/clack), a small
 systems language that compiles straight to a native binary. Measured with
-Clack 0.4.0 and Bezel 0.4.0 on an Apple silicon Mac (single runs, so treat
-them as indicative):
+Clack 0.5.2 and Bezel 0.4.5 on an Apple silicon Mac:
 
-- **One small executable.** The release build is 316 KiB with the interface
-  embedded, and the download is a 326 KiB disk image. There is no bundled
+- **One small executable.** The program is 333 KiB with the interface
+  embedded, and the download is a 661 KiB disk image. There is no bundled
   browser engine.
-- **Fast builds.** `bezel build --release` takes about 1.1 s, and the build
+- **Fast builds.** `bezel build --release` takes a few seconds, and the build
   leaves no `target/` directory in the checkout.
 - **Capabilities are declared, not assumed.** `bezel.toml` lists what the
   page may ask for (files under `vault/`, the clipboard, dialogs, SHA-256)
