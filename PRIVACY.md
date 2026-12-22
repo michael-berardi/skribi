@@ -1,71 +1,28 @@
 # Privacy
 
-Skribi runs locally. It has no account, telemetry, analytics, crash reporting,
-advertising, cloud sync, or background network service. Two features reach the
-network: an anonymous daily update check and the Mouseia catalog you choose to
-browse.
+Skribi collects nothing. It has no account, no telemetry, no analytics, no crash reporting, no ads and no sync, and it
+makes no network requests at all.
 
-## What leaves the computer
+## What it can touch
 
-Nothing during ordinary reading, writing, importing, exporting, or note-taking.
-Fonts are bundled.
+- **Files:** only the folder named `vault` in the directory Skribi was started from. It lists and reads the Markdown files
+  there and writes the ones you save.
+- **Clipboard:** only when you copy a checksum, or use copy and paste yourself.
 
-**Update check.** With **Check for updates automatically** on (the default),
-Skribi sends one anonymous request at most once a day to GitHub's public
-latest-release record for this repository. It carries a fixed
-`skribi-update-check` user agent and no version, identifier, machine, document,
-or usage data. GitHub sees the IP address and request data that any public web
-request reveals. Automatic checks stay off in CI, under coding agents, with
-`SKRIBI_NO_UPDATE_CHECK=1`, and when you turn off **Settings → Updates → Check
-for updates automatically**. Installing an update downloads the package and its
-`SHA256SUMS` from the same public release. See [docs/updates.md](docs/updates.md).
+## What is stored
 
-**Mouseia.** The catalog is off on every launch. If you choose **Browse Mouseia
-catalog**, Skribi makes a public HTTPS request to
-`https://mouseia.org/api/works`. If you choose **Add** on a work, it requests
-`https://mouseia.org/api/works/<slug>` and writes that text into your library.
-These requests carry no account, document contents, file paths, or analytics
-identifiers. Mouseia sees the IP address and request data that any public web
-request reveals.
+- **Your notes,** as plain Markdown files, exactly as you typed them. A new note is readable only by your own user account.
+  Skribi keeps no history and no other copy.
+- **The web view's own folder,** which macOS makes for every app with one. Skribi puts nothing in it:
+  `~/Library/WebKit/com.paretocybernetics.skribi` and `~/Library/Caches/com.paretocybernetics.skribi`.
 
-**Links.** Clicking **mouseia.org** or a link in a Markdown document hands the
-URL to your operating system and default browser; that destination's privacy
-policy applies.
+To delete everything but your notes, quit Skribi, drag it to the Trash and delete those two folders.
 
-## What is stored locally
+## New versions
 
-- Saved workspace paths, hidden Mouseia recommendations, update choices, and a
-  skipped version in Skribi's eframe/egui application-data folder. On Unix,
-  Skribi sets this folder and its files to 0700/0600.
-- When you edit a note, Retex-compatible `.retex/history.jsonl` inside the
-  library stores previous note text, capped at 50 versions per file. On Unix,
-  `.retex` is 0700 and the history and lock files are 0600.
-- Packages you export and files you import, in folders you choose. Files Skribi
-  writes are 0600 on Unix. ZIP imports unpack into a temporary folder under the
-  operating system's temp directory (0700 on Unix) and delete it after import.
-- One small `update-check.json` in Skribi's cache folder
-  (`~/Library/Caches/skribi`, `$XDG_CACHE_HOME/skribi` or `~/.cache/skribi`, or
-  `%LOCALAPPDATA%\skribi`) holds the last check time, latest version, notice
-  time, and any failure cause. Automatic installs write one `updates.log` there,
-  capped at 256 KB. Both files are 0600 on Unix. Turning automatic checks off
-  deletes both files.
-- Update downloads go to a temporary folder that is deleted after success or
-  failure. One `.previous` rollback copy is kept beside the app until the new
-  version starts.
-- Skribi does not write transcripts, tokens, or credentials.
+The app does not look for them. They are on the [Releases](https://github.com/michael-berardi/skribi/releases) page.
 
-## Deleting local data
+## Version 0.2.0
 
-Delete `.retex` inside a library to remove its edit history. Delete exported
-packages and imported files you no longer want. Delete Skribi's application-data
-folder through your operating system to forget saved workspace paths, hidden
-recommendations, and update choices. Delete the cache folder above to remove the
-update record and log. There is no remote account or server-side data to delete.
-
-## Third parties
-
-GitHub supplies the public release record and download used by updates. Mouseia
-is the only content service Skribi contacts, and only after you choose to browse
-or add a work. Links you open are handled by your browser and follow the
-destination's policy. No third-party fonts, scripts, CDNs, model providers, or
-error-reporting services are bundled or contacted by the app.
+That was a different app, with an update check, a catalog that used the network and an edit history on disk. Its privacy
+page is [here](https://github.com/michael-berardi/skribi/blob/v0.2.0/PRIVACY.md).

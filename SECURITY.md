@@ -12,6 +12,8 @@ You should receive an acknowledgment within five business days. Please allow tim
 
 ## Security boundaries
 
-Skribi is a local desktop application. It does not provide access control, encryption, cloud backup, or malware scanning. A `.skribi` file, imported ZIP, or Mouseia response remains untrusted input: Skribi rejects path traversal and symlinks, bounds entry counts and archive expansion, validates Mouseia work identifiers, and limits network response sizes. Users should still obtain content from sources they trust.
+Skribi is a local app. It does not provide access control, encryption, backup or malware scanning.
 
-Markdown links may open external applications or websites through the operating system. Skribi does not execute imported documents, scripts, or attachments.
+A note is untrusted input: its text is shown as text, and HTML or scripts in it are never run. The window may only call the
+commands listed in `bezel/bezel.toml`, and Bezel keeps file access inside the `vault` folder, also through symbolic links and
+`..`. The window's content security policy lets it load nothing from the network.
