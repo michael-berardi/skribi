@@ -2,8 +2,8 @@
 
 [![Latest release](https://img.shields.io/github/v/release/michael-berardi/skribi?style=flat-square&label=release)](https://github.com/michael-berardi/skribi/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
-[![Built with Clack](https://img.shields.io/badge/built%20with-Clack%200.5.2-111111?style=flat-square)](https://github.com/michael-berardi/clack)
-[![Built with Bezel](https://img.shields.io/badge/built%20with-Bezel%200.4.5-111111?style=flat-square)](https://github.com/michael-berardi/bezel)
+[![Built with Clack](https://img.shields.io/badge/built%20with-Clack%200.5.3-111111?style=flat-square)](https://github.com/michael-berardi/clack)
+[![Built with Bezel](https://img.shields.io/badge/built%20with-Bezel%200.4.6-111111?style=flat-square)](https://github.com/michael-berardi/bezel)
 [![Platform](https://img.shields.io/badge/platform-macOS%2013%2B-555?style=flat-square)](#install)
 
 **Calm desktop reader and editor for long works and Markdown notes.**
@@ -83,8 +83,8 @@ the app does not check for them. Details: [PRIVACY.md](PRIVACY.md) ·
 
 ## Build from source
 
-Needs [Clack 0.5.2](https://github.com/michael-berardi/clack),
-[Bezel 0.4.5](https://github.com/michael-berardi/bezel) and the Xcode Command
+Needs [Clack 0.5.3](https://github.com/michael-berardi/clack),
+[Bezel 0.4.6](https://github.com/michael-berardi/bezel) and the Xcode Command
 Line Tools. Installing Bezel with `make install` puts its SDK in place;
 otherwise set `BEZEL_HOME` to a Bezel checkout.
 
@@ -126,7 +126,7 @@ A reader should open instantly and stay out of the way.
 [Bezel](https://github.com/michael-berardi/bezel) builds desktop apps on the
 system WebView with [Clack](https://github.com/michael-berardi/clack), a small
 systems language that compiles straight to a native binary. Measured with
-Clack 0.5.2 and Bezel 0.4.5 on an Apple silicon Mac:
+Clack 0.5.3 and Bezel 0.4.6 on an Apple silicon Mac:
 
 - **One small executable.** The program is 333 KiB with the interface
   embedded, and the download is a 661 KiB disk image. There is no bundled

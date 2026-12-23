@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.5
+
+- Rebuilt on Clack 0.5.3 and Bezel 0.4.6. The app works as before.
+
 ## 0.3.4
 
 - The app and its disk image are notarized by Apple, so macOS opens them without a trip to System Settings.

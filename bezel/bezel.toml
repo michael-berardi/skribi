@@ -1,6 +1,6 @@
 [app]
 name = "Skribi"
-version = "0.3.4"
+version = "0.3.5"
 
 [window]
 title = "Skribi"
@@ -10,5 +10,5 @@ vibrancy = true
 
 [security]
 capabilities = ["ping", "app:info", "window", "clipboard:read", "clipboard:write", "dialog", "fs:list", "fs:read", "fs:write", "crypto:sha256"]
-# Bezel 0.1.0 requires a named root; launch beside an existing vault/ directory.
+# Bezel requires a named root; launch beside an existing vault/ directory.
 fs_roots = ["vault"]
