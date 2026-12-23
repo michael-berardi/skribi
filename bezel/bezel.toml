@@ -1,6 +1,6 @@
 [app]
 name = "Skribi"
-version = "0.3.6"
+version = "0.3.7"
 
 [window]
 title = "Skribi"

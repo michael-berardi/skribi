@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.7
+
+- Rebuilt on Clack 0.6.2 and Bezel 0.4.9. Decimal numbers are rounded after each step again, as before Clack 0.6.
+
 ## 0.3.6
 
 - Rebuilt on Clack 0.6.0 and Bezel 0.4.8. The window opens at once.
