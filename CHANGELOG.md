@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.6
+
+- Rebuilt on Clack 0.6.0 and Bezel 0.4.8. The window opens at once.
+
 ## 0.3.5
 
 - Rebuilt on Clack 0.5.3 and Bezel 0.4.6. The app works as before.
