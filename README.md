@@ -8,6 +8,8 @@ Skribi is a calm Mac app for reading and writing Markdown. Your notes stay plain
   <img src="docs/images/screenshot.png" alt="Skribi showing the Meditations of Marcus Aurelius, with a list of notes and chapters on the left" width="900">
 </p>
 
+Open a long text, read it like a book, and write in the same window. There is no account and the app never goes online, so nothing pulls you out of the page. The download is under 1 MB.
+
 ## Install
 
 You need macOS 13 or newer on Apple silicon. Download the disk image from the [latest release](https://github.com/michael-berardi/skribi/releases/latest), open it and drag Skribi to Applications. The app is signed and checked by Apple.
