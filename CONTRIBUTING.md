@@ -14,7 +14,7 @@ editor, light and dark. Checks run locally; this repository has no GitHub Action
 ## Ground rules
 
 - Notes stay ordinary Markdown files, saved exactly as typed, front matter included.
-- No network access, no account, no telemetry.
+- No account, no telemetry, and no network access beyond Bezel's update notice. The page has none.
 - File access stays inside `vault/`. A save never overwrites a file that changed on disk after it was opened.
 - Do not commit credentials, personal paths or build output.
 

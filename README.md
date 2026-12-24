@@ -8,7 +8,7 @@ Skribi is a calm Mac app for reading and writing Markdown. Your notes stay plain
   <img src="docs/images/screenshot.png" alt="Skribi showing the Meditations of Marcus Aurelius, with a list of notes and chapters on the left" width="900">
 </p>
 
-Open a long text, read it like a book, and write in the same window. There is no account and the app never goes online, so nothing pulls you out of the page. The download is under 1 MB.
+Open a long text, read it like a book, and write in the same window. There is no account and nothing from the internet in the window, so nothing pulls you out of the page. The download is under 1 MB.
 
 ## Install
 
@@ -40,14 +40,14 @@ Skribi reads Markdown files. It does not open EPUB or PDF.
 
 ## Privacy
 
-- No account, no telemetry and no network requests at all.
+- No account and no telemetry. The only network request is a check for a new version, at most once a day, which you can turn off.
 - Skribi can only read and change files in your `vault` folder.
-- It does not check for new versions. Look at the [releases page](https://github.com/michael-berardi/skribi/releases) now and then.
+- When there is a new version, a line in the window links to it. [Updates](docs/updates.md)
 - [PRIVACY.md](PRIVACY.md) has the details.
 
 ## Build from source
 
-You need [Clack](https://github.com/michael-berardi/clack) 0.6.2, [Bezel](https://github.com/michael-berardi/bezel) 0.4.9 and Apple's Command Line Tools. Install Bezel with `make install`, so that its build files are in place.
+You need [Clack](https://github.com/michael-berardi/clack) 0.6.2, [Bezel](https://github.com/michael-berardi/bezel) 0.5.0 and Apple's Command Line Tools. Install Bezel with `make install`, so that its build files are in place.
 
 ```sh
 git clone https://github.com/michael-berardi/skribi.git

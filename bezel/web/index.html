@@ -17,7 +17,7 @@
   color-scheme:dark; --paper:#000; --raised:#0f0f0f; --rail:#0b0b0bf2; --ink:#efede8;
   --muted:#aca8a0; --line:#2b2926; --ochre:#d69644; --active:#2b2013; --green:#82b48b; --red:#e0796d;
 }
-body { color:var(--ink); margin:0; display:flex; height:100vh; overflow:hidden }
+body { color:var(--ink); margin:0; display:flex; height:calc(100vh - var(--bezel-update-height, 0px)); overflow:hidden }
 ::selection { background:#ca924754 }
 button,input,select,textarea { color:inherit; font:inherit; border:0; background:transparent; min-width:0 }
 button,select { cursor:pointer; border-radius:7px }

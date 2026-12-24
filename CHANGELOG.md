@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Tells you when there is a new version: a line in the window links to the release. It asks GitHub at most once a day; turn it off in the app menu. Rebuilt on Bezel 0.5.0.
+
 ## 0.3.7
 
 - Rebuilt on Clack 0.6.2 and Bezel 0.4.9. Decimal numbers are rounded after each step again, as before Clack 0.6.
