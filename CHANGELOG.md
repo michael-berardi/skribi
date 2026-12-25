@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Rebuilt on Clack 0.8.0 and Bezel 0.6.2. The app works as before.
+
 ## 0.4.0
 
 - Tells you when there is a new version: a line in the window links to the release. It asks GitHub at most once a day; turn it off in the app menu. Rebuilt on Bezel 0.5.0.
