@@ -47,7 +47,7 @@ Skribi reads Markdown files. It does not open EPUB or PDF.
 
 ## Build from source
 
-You need [Clack](https://github.com/michael-berardi/clack) 0.9.0, [Bezel](https://github.com/michael-berardi/bezel) 0.7.0 and Apple's Command Line Tools. Install Bezel with `make install`, so that its build files are in place.
+You need [Clack](https://github.com/michael-berardi/clack) 0.10.0, [Bezel](https://github.com/michael-berardi/bezel) 0.7.1 and Apple's Command Line Tools. Install Bezel with `make install`, so that its build files are in place.
 
 ```sh
 git clone https://github.com/michael-berardi/skribi.git
