@@ -1,18 +1,26 @@
 # Skribi
 
-Skribi is a calm Mac app for reading and writing Markdown. Your notes stay plain files in a folder you choose.
+Read Markdown like a book. Edit it in the same window. Keep every file yours. Under 400 KB on Mac.
 
-[Website](https://paretocybernetics.com/projects/skribi/) · [Download](https://github.com/michael-berardi/skribi/releases/latest) · [Guide](docs/guide.md) · [Changelog](CHANGELOG.md)
+**No account, no telemetry, no bundled browser.**
+
+[Website](https://paretocybernetics.com/projects/skribi/) · [Guide](docs/guide.md) · [Releases](https://github.com/michael-berardi/skribi/releases) · [Changelog](CHANGELOG.md)
 
 <p align="center">
   <img src="docs/images/screenshot.png" alt="Skribi showing the Meditations of Marcus Aurelius, with a list of notes and chapters on the left" width="900">
 </p>
 
-Open a long text, read it like a book, and write in the same window. There is no account and nothing from the internet in the window, so nothing pulls you out of the page. The download is under 1 MB.
+## Why Skribi
+
+- **A book, not a dashboard.** A long file is one continuous page with a chapter list built from its headings.
+- **Small on disk.** It draws its window with the web view already in macOS, so there is no browser to download.
+- **Your files stay yours.** Notes are plain Markdown, saved exactly as typed, front matter included. Any other editor opens them.
+- **No silent overwrites.** If another program changed the file, Skribi refuses the save and keeps your draft open.
+- **A narrow reach.** It reads and writes files only inside the `vault` subfolder of the directory where you launch it.
 
 ## Install
 
-You need macOS 13 or newer on Apple silicon. Download the disk image from the [latest release](https://github.com/michael-berardi/skribi/releases/latest), open it and drag Skribi to Applications. The app is signed and checked by Apple.
+You need macOS 13 or newer on Apple silicon. Download the disk image from the [latest release](https://github.com/michael-berardi/skribi/releases/latest), open it and drag Skribi to Applications. The app is signed and notarized by Apple.
 
 ## First use
 
@@ -26,28 +34,29 @@ cd ~/Documents/Skribi
 /Applications/Skribi.app/Contents/MacOS/Skribi
 ```
 
-Skribi can only read and change files in that `vault` folder.
+The Markdown files in your vault appear in the sidebar.
 
-## What it does
+## What you can do
 
-- **Made for long texts.** A whole book is one continuous page with a list of chapters.
-- **Easy on the eyes.** Choose from six typefaces, change the text size, and read on warm paper or true black.
-- **Finds notes.** Press ⌘K and type part of a file name.
-- **Saves carefully.** If another program changed the file while you were writing, Skribi keeps your draft open and does not overwrite the file.
-- **Works with other editors.** Notes are saved exactly as you typed them.
+- Read on warm paper or true black, with six typefaces and adjustable text size.
+- Press ⌘K and type part of a file name to find a note.
+- Edit the Markdown source while the reading view follows what you type.
+- Copy the SHA-256 of a saved file to check it later.
 
-Skribi reads Markdown files. It does not open EPUB or PDF.
+## Compatibility and limitations
+
+Skribi is built for Apple silicon Macs and reads Markdown only, not EPUB or PDF. Raw HTML inside a note is shown as text, never run. The current app has no Windows or Linux build; the [guide](docs/guide.md) lists what changed from the 0.2 line.
 
 ## Privacy
 
-- No account and no telemetry. The only network request is a check for a new version, at most once a day, which you can turn off.
-- Skribi can only read and change files in your `vault` folder.
-- When there is a new version, a line in the window links to it. [Updates](docs/updates.md)
+- No account and no telemetry. The only network request is a daily-at-most version check, which you can turn off.
+- Skribi can read and change files only in your vault folder.
+- A new version appears as a link in the window. [Updates](docs/updates.md)
 - [PRIVACY.md](PRIVACY.md) has the details.
 
 ## Build from source
 
-You need [Clack](https://github.com/michael-berardi/clack) 0.10.0, [Bezel](https://github.com/michael-berardi/bezel) 0.7.1 and Apple's Command Line Tools. Install Bezel with `make install`, so that its build files are in place.
+You need [Clack](https://github.com/michael-berardi/clack) 0.10.0, [Bezel](https://github.com/michael-berardi/bezel) 0.7.1 and Apple's Command Line Tools. Install Bezel with `make install` first.
 
 ```sh
 git clone https://github.com/michael-berardi/skribi.git
@@ -56,7 +65,7 @@ bezel build --release -o Skribi bezel
 ./Skribi
 ```
 
-The [guide](docs/guide.md) covers testing and the older 0.2 version. See also [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md).
+See [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md).
 
 ## License
 
