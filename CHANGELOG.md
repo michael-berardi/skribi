@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.7
+
+- Rebuilt on Clack 0.10.11 and Bezel 0.7.9. The app works as before.
+- Opens on macOS 13 and newer again. The 0.4.6 program was marked for macOS 27 only.
+
 ## 0.4.6
 
 - Rebuilt on Clack 0.10.9 and Bezel 0.7.7. The app works as before.
