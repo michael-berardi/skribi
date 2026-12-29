@@ -56,7 +56,7 @@ Skribi is built for Apple silicon Macs and reads Markdown only, not EPUB or PDF.
 
 ## Build from source
 
-You need [Clack](https://github.com/michael-berardi/clack) 0.10.12, [Bezel](https://github.com/michael-berardi/bezel) 0.7.12 and Apple's Command Line Tools. Install Bezel with `make install` first.
+You need [Clack](https://github.com/michael-berardi/clack) 0.10.12, [Bezel](https://github.com/michael-berardi/bezel) 0.7.13 and Apple's Command Line Tools. Install Bezel with `make install` first.
 
 ```sh
 git clone https://github.com/michael-berardi/skribi.git

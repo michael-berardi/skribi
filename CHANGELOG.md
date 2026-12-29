@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.10
+
+- Rebuilt on Clack 0.10.12 and Bezel 0.7.13. The app works as before.
+
 ## 0.4.9
 
 - Rebuilt on Clack 0.10.12 and Bezel 0.7.12. The app works as before.
